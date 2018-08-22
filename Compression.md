@@ -43,3 +43,18 @@ At the end, the function checks to make sure the new array is the correct length
 
 #### `scheme#()`
 The provided complete data array is reshaped to have the dimensions "# time bins" in the vertical axis, and "# frequency bins" in the horizontal axis. For every time bin, Python array slices are used to select the bins that correspond to the frequency ranges in question. The new arrays formed by these slices are passed to `freq_binning()` to be averaged.
+
+## `log10.py`
+### About
+Take the log10 of every value in a given data file.
+
+### Usage
+#### `log10()`
+Pass an array, and this function will return a new array of log10 values.
+
+#### Main Program
+Use the `-i` argument in the command line to provide an input `.txt` file. Output will be in the same directory as input, with `_log10` appended to the filename.
+
+### How it Works
+#### `log10()`
+Uses the numpy.log10() function to take the log10 of every value in the array.
