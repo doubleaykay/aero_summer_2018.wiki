@@ -58,3 +58,27 @@ Use the `-i` argument in the command line to provide an input `.txt` file. Outpu
 ### How it Works
 #### `log10()`
 Uses the numpy.log10() function to take the log10 of every value in the array.
+
+## `sti_intermediate_file.py`
+### About
+This script takes digital_rf data and processes it to generate spectrogram data. This output data can be compressed or otherwise manipulated.
+
+### Usage
+Command line arguments are used to specify the following parameters:
+
+```
+"-i", "--input", help="location of drf directory to read from"
+
+"-o", "--output", help="location of directory to output to"
+
+"-n", "--num_fft", help="number of frequency bins (i.e. number of data points in spectra)"
+
+"-c", "--channel", help="drf channel to read from"
+
+"-b", "--bins", help="number of time bins (i.e. number of spectra)"
+````
+
+Four text files will be returned: `psd.txt` which is the spectrogram data, `freq.txt` which is the frequency axis data, `vars.txt` which contains variables used in processing that are important for later use (these are saved via Pickle), and `sti_times.txt` which contains time information for the time axis.
+
+### How it Works
+The script reads digital_rf data from the given directory, and then processes it using [matplotlib.mlab.psd()](https://matplotlib.org/api/mlab_api.html#matplotlib.mlab.psd). It stores all variables used in processing via Python Pickle. For more information, refer to the Haystack digital_rf script `drf_sti.py`.
