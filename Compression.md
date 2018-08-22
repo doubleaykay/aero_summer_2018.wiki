@@ -16,3 +16,30 @@ Ensure that the input file is a `.txt` file with the data, because [numpy.loadte
 ### How it Works
 #### `bin()`
 Using numpy.linspace(), a list `2 ^ bit depth` long in between the saturation low and high values is generated. Then, every item in the provided array is replaced with the corresponding bit depth value if it falls within the ranges of consecutive numbers from numpy.linspace(). If a value in the provided array is below or above the saturation min or max, it is replaced with the min or max bit depth value. The new array of binned values is returned.
+
+## `frequency_binning.py`
+### About
+This script averages data in specific frequency ranges by a provided factor. This procedure is helpful for marking off frequency ranges that are not important for analysis of collected data, allowing down-linked data to be smaller while retaining important information.
+
+#### `scheme#()`
+The four scheme functions in this script are combinations of different averaging factors over different frequency ranges. They were tweaked according to Jim LaBelle's specifications.
+
+### Usage
+#### `freq_binning()`
+Pass in an array of data (not the full data, but a section that corresponds to the frequency range to be compressed), and specify the compression factor and whether to expand the output or not. This function will return the compressed data.
+
+#### `scheme#()`
+Pass in a complete array of data and specify whether or not to expand the output. These functions will return the compressed arrays of data.
+
+### How it Works
+#### `freq_binning()`
+"Averaging by a factor" in this scenario means that `x` number of values are taken and reduced to `y` number of values, where `x/y = n`, the averaging factor.
+
+First this function ensures that the array passed to it can be averaged by the factor that is specified. That is, it takes the length of the array and divides it by the specified factor. If the result is a non-integer, it stops.
+
+Assuming all is fine, the function loops over every n-long sets of values in the array, each time taking the average of that n-long set of values and appending it to a new compressed array. If "expand" is set to True, then the averaged value is appended n times, instead of once.
+
+At the end, the function checks to make sure the new array is the correct length. If it is, then it returns the array.
+
+#### `scheme#()`
+The provided complete data array is reshaped to have the dimensions "# time bins" in the vertical axis, and "# frequency bins" in the horizontal axis. For every time bin, Python array slices are used to select the bins that correspond to the frequency ranges in question. The new arrays formed by these slices are passed to `freq_binning()` to be averaged.
