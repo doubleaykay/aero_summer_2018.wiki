@@ -82,3 +82,15 @@ Four text files will be returned: `psd.txt` which is the spectrogram data, `freq
 
 ### How it Works
 The script reads digital_rf data from the given directory, and then processes it using [matplotlib.mlab.psd()](https://matplotlib.org/api/mlab_api.html#matplotlib.mlab.psd). It stores all variables used in processing via Python Pickle. For more information, refer to the Haystack digital_rf script `drf_sti.py`.
+
+## `time_binning.py`
+### About
+This script averages data by time, using the same averaging method that `frequency_binning.py` does.
+
+### Usage
+#### `time_binning()`
+Refer to `frequency_binning.py` above. Identical function to `freq_binning()`.
+
+### How it Works
+#### `time_scheme#()`
+Similar to the frequency averaging schemes, this function takes in a full array of data and reshapes it. But the transpose is taken, so that time bins can be selected for averaging. Everything else functions in a similar manner to the frequency averaging.
